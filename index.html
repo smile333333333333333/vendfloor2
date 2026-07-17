@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>H.E.E. Floor 02 Vending Unit</title>
+
+<style>
+body{
+    background:#081012;
+    color:#79ff79;
+    font-family:Consolas,monospace;
+    margin:0;
+    text-align:center;
+}
+
+#machine{
+    width:900px;
+    margin:30px auto;
+    background:#182020;
+    border:5px solid #4caf50;
+    padding:20px;
+}
+
+h1{
+    margin-top:0;
+}
+
+#grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+}
+
+button{
+    padding:15px;
+    background:#1f2f2f;
+    color:#7fff7f;
+    border:1px solid #66ff66;
+    cursor:pointer;
+    font-family:inherit;
+}
+
+button:hover{
+    background:#66ff66;
+    color:black;
+}
+
+#screen{
+    margin-top:20px;
+    background:black;
+    border:3px solid #66ff66;
+    min-height:170px;
+    padding:15px;
+    white-space:pre-wrap;
+    text-align:left;
+}
+
+.footer{
+    margin-top:20px;
+    color:#6a6;
+    font-size:12px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="machine">
+
+<h1>H.E.E. FLOOR 02 REFRESHMENT TERMINAL</h1>
+
+<p>Research Staff Access Only</p>
+
+<div id="grid">
+
+<button onclick="item('coffee')">A1 Coffee++</button>
+<button onclick="item('slime')">A2 Lime Slime</button>
+<button onclick="item('cookie')">A3 Quantum Cookie</button>
+<button onclick="item('beans')">A4 Tactical Beans</button>
+
+<button onclick="item('cola')">B1 Portal Cola</button>
+<button onclick="item('chips')">B2 Gravity Chips</button>
+<button onclick="item('plant')">B3 Plant Snack</button>
+<button onclick="item('cube')">B4 Companion Cube Candy</button>
+
+<button onclick="item('pizza')">C1 Cold Pizza</button>
+<button onclick="item('banana')">C2 Banana Peel</button>
+<button onclick="item('donut')">C3 Research Donut</button>
+<button onclick="item('guide')">C4 DON'T PANIC Bar</button>
+
+<button onclick="item('soda')">D1 Flux Soda</button>
+<button onclick="item('soup')">D2 Mystery Soup</button>
+<button onclick="item('manual')">D3 Safety Manual</button>
+<button onclick="item('red')">D4 Red Button</button>
+
+</div>
+
+<div id="screen">
+WELCOME TO FLOOR 02
+
+Please consume responsibly.
+
+H.E.E. assumes no liability for
+minor temporal displacement.
+</div>
+
+<div class="footer">
+Machine Serial: F2-117A
+</div>
+
+</div>
+
+<script>
+
+const products={
+
+coffee:`COFFEE++
+
+Guaranteed to keep you awake.
+
+Side effects include:
+• Alertness
+• More alertness
+• Seeing tomorrow early.`,
+
+slime:`LIME SLIME
+
+It jiggles.
+
+It shouldn't blink.
+
+Please stop feeding it sugar.`,
+
+cookie:`QUANTUM COOKIE
+
+The cookie exists.
+
+It has also already been eaten.
+
+Physics department apologizes.`,
+
+beans:`TACTICAL BEANS
+
+Military grade.
+
+Now with camouflage label.
+
+Enemies will never suspect beans.`,
+
+cola:`PORTAL COLA
+
+The cake is still not included.
+
+Bottle occasionally appears
+on another shelf.`,
+
+chips:`GRAVITY CHIPS
+
+Sometimes fall upward.
+
+Management insists this is
+"within acceptable limits."`,
+
+plant:`PLANT SNACK
+
+Small green snack.
+
+If it asks,
+"Feed me,"
+walk away immediately.`,
+
+cube:`COMPANION CUBE CANDY
+
+This candy is your friend.
+
+Do not become emotionally attached.
+
+Seriously.`,
+
+pizza:`COLD PIZZA
+
+Left over from
+Employee Appreciation Day.
+
+Nobody remembers attending.`,
+
+banana:`BANANA PEEL
+
+Accidentally stocked.
+
+Or was it?`,
+
+donut:`RESEARCH DONUT
+
+Filled with jelly.
+
+Hopefully.`,
+
+guide:`DON'T PANIC BAR
+
+Exactly 42 calories.
+
+Nobody knows why.`,
+
+soda:`FLUX SODA
+
+May arrive five minutes
+before purchase.`,
+
+soup:`MYSTERY SOUP
+
+Contains:
+
+???
+
+Lab says it's edible.
+
+Mostly.`,
+
+manual:`SAFETY MANUAL
+
+Rule #1
+
+Do not press glowing buttons.
+
+Rule #2
+
+Someone removed Rule #1.`,
+
+red:`YOU PRESSED THE RED BUTTON.
+
+Nothing happened.
+
+Probably.`
+
+};
+
+function item(name){
+document.getElementById("screen").textContent=products[name];
+}
+
+const announcements=[
+
+"NOTICE: Testing resumes in Laboratory 4.",
+
+"Reminder: If you discover another dimension, fill out Form 28-B.",
+
+"Scott says the bass amp is NOT company property.",
+
+"The greenhouse has reported another singing plant incident.",
+
+"Researcher Gordon has once again misplaced a crowbar.",
+
+"Please stop asking if the machine sells cake.",
+
+"Employee #042 owes the vending machine $3.17.",
+
+"The Thing in Cold Storage has been fed.",
+
+"Temporal anomaly resolved... probably.",
+
+"The Mystery Cube won Employee of the Month.",
+
+"Reminder: Do not microwave radioactive burritos.",
+
+"Today's weather inside the facility: still indoors.",
+
+"Companion Cube missing again.",
+
+"The coffee has become self-aware.",
+
+"Someone keeps installing speakers that only play chiptune music.",
+
+"Please refrain from fighting your evil exes in the cafeteria.",
+
+"Remember: Floor 5 does not officially exist.",
+
+"The janitor requests everyone stop leaving portals in the hallway.",
+
+"Corporate appreciates your continued survival.",
+
+"Have an acceptable day."
+
+];
+
+setInterval(function(){
+
+if(Math.random()<0.35){
+
+document.getElementById("screen").textContent=
+announcements[Math.floor(Math.random()*announcements.length)];
+
+}
+
+},7000);
+
+document.addEventListener("keydown",function(e){
+
+if(e.key=="2"){
+
+document.getElementById("screen").textContent=
+`SECRET MENU
+
+Today's Prototype Snacks
+
+• Schrödinger's Sandwich
+
+• Anti-Gravity Fries
+
+• Employee Tears™ Energy Drink
+
+Status:
+Coming Soon`;
+
+}
+
+});
+
+</script>
+
+</body>
+</html>
